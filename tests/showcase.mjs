@@ -43,6 +43,8 @@ try {
     const button = (name) => page.getByRole("button", { name, exact: true });
     const link = (name) => page.getByRole("link", { name, exact: true });
     const check = async (id) => {
+      // Hash navigation updates the URL before React commits the next view.
+      await page.locator(`nav a[href="#${id}"][aria-current="page"]`).waitFor();
       await page.evaluate(() => document.fonts.ready);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -79,8 +81,8 @@ try {
     ]) {
       await button(label).click();
     }
-    assert.equal(await page.locator(".events .past").count(), 7);
     await page.getByText("₹0 · Paid").waitFor();
+    assert.equal(await page.locator(".events .past").count(), 7);
     await link("Explore copilot").click();
     await check("copilot");
     const insert = button("Add to draft");
@@ -108,6 +110,7 @@ try {
     await check("network");
     const scope = page.getByRole("combobox", { name: "Hospital filter" });
     const metrics = page.locator(".metrics strong");
+    await metrics.nth(3).waitFor();
     assert.deepEqual(await metrics.allTextContents(), [
       "1,000",
       "1,737",
