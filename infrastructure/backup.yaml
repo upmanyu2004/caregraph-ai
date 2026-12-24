@@ -1,0 +1,27 @@
+services:
+  snapshots:
+    init: true
+    stop_grace_period: 150s
+    image: caregraph-backups:0.10.0
+    build:
+      context: .
+      dockerfile: infrastructure/backup.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    mem_limit: 256m
+    read_only: true
+    environment:
+      PGCONNECT_TIMEOUT: "10"
+      CG_RETAIN_DAYS: ${CG_RETAIN_DAYS:-14}
+    volumes:
+      - snapshots:/backups
+      - ${CG_PRIVATE_DIR:-./.runtime}/archive-key:/run/archive-key:ro
+      - ${CG_PRIVATE_DIR:-./.runtime}/db-password:/run/db-password:ro
+    healthcheck:
+      test: ["CMD","node","/opt/archive.mjs","--health"]
+      interval: 60s
+      timeout: 10s
+      retries: 2
+volumes:
+  snapshots:

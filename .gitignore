@@ -1,0 +1,13 @@
+node_modules/
+.env
+.runtime/
+*.gguf
+dist/
+*.log
+*.dump
+*.key
+*.pem
+*.pfx
+*.crt
+artifacts/
+*.tsbuildinfo

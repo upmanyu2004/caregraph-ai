@@ -1,0 +1,23 @@
+services:
+  worker:
+    image: caregraph-local:0.10.0
+    command: ["node","apps/worker/main.ts"]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      fhir:
+        condition: service_started
+    networks: [clinical, default]
+    environment:
+      WORKER_PASSWORD: ${WORKER_PASSWORD}
+  fhir:
+    image: hapiproject/hapi@sha256:08afec00897a5813b165ff2e8b03ca075986493518bd7a279b9f7c0b89de152f
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx550m -XX:ActiveProcessorCount=2"
+      HAPI_FHIR_FHIR_VERSION: R4
+      SPRING_DATASOURCE_URL: "jdbc:h2:mem:caregraph;DB_CLOSE_DELAY=-1"
+    mem_limit: 1152m
+    networks: [clinical]
+networks:
+  clinical:
+    internal: true

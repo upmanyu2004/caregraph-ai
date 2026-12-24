@@ -1,0 +1,15 @@
+node_modules
+.env
+.runtime
+**/*.gguf
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.crt
+**/dist
+.git
+*.dump
+artifacts
+docs
+.github
+*.md

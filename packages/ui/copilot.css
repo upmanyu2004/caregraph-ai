@@ -1,0 +1,65 @@
+button.assistant {
+  color: #046e69;
+  background: #e7f8f5;
+  border-color: #bce2db;
+}
+dialog:has(.copilot) {
+  margin: 0 0 0 auto;
+  max-height: 100dvh;
+  height: 100dvh;
+  max-width: 100vw;
+  width: min(470px, 100vw);
+  border-radius: 16px 0 0 16px;
+}
+.copilot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.copilot h3,
+.copilot p {
+  margin: 0;
+}
+.copilot .entry {
+  overflow-wrap: anywhere;
+  padding: 10px 2px;
+  line-height: 1.6;
+}
+.copilot .entry span {
+  min-width: 0;
+}
+.drafttext {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  background: #f3f7fa;
+  border-radius: 10px;
+  padding: 14px;
+  line-height: 1.7;
+  font-size: 13px;
+}
+.assistpreview {
+  border-left: 3px solid var(--teal);
+  background: #eaf9f7;
+  padding: 10px 14px;
+  color: #1b5854;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters:has(.primary + button) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 6px;
+  }
+  .filters:has(.primary + button) > :is(.select, button) {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+  .filters .primary {
+    margin-left: 0 !important;
+  }
+}

@@ -1,0 +1,14 @@
+services:
+  worker:
+    volumes:
+      - ./apps/worker:/srv/apps/worker:ro
+      - ./packages:/srv/packages:ro
+  api:
+    volumes:
+      - ./apps/api:/srv/apps/api:ro
+      - ./apps/web/dist:/srv/apps/web/dist:ro
+      - ./packages:/srv/packages:ro
+  init:
+    volumes:
+      - ./infrastructure:/srv/infrastructure:ro
+      - ./packages:/srv/packages:ro

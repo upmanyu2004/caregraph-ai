@@ -1,0 +1,68 @@
+# Standalone template. Requires protected pre-provisioned services and mounted files.
+name: caregraph-managed
+x-runtime: &runtime
+  image: caregraph-local:0.10.0
+  init: true
+  read_only: true
+  tmpfs: ["/tmp:rw,nosuid,noexec,size=16m"]
+  restart: unless-stopped
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 160
+  logging:
+    driver: local
+    options: {max-size: 10m, max-file: "3"}
+x-common: &common
+  CG_PROFILE: managed
+  DEMO_ACCESS: "false"
+  DB_HOST: ${MANAGED_DATABASE:?Database DNS name}
+  DB_PORT: "5432"
+  CG_DB_CA_FILE: /run/cg/db-ca.pem
+  CG_PAYER_URL: ${PAYER_BASE:?FHIR payer endpoint}
+  CG_PAYER_TOKEN_FILE: /run/cg/payer-token
+  CG_MAIL: ${MAIL_ENABLED:-false}
+  CG_TEXT: ${SMS_ENABLED:-false}
+services:
+  api:
+    <<: *runtime
+    volumes: ["${API_SECRETS:?API-only secret directory}:/run/cg:ro"]
+    ports: ["127.0.0.1:8443:8443"]
+    environment:
+      <<: *common
+      BIND_ADDRESS: 0.0.0.0
+      PORT: "8443"
+      APP_ORIGIN: ${PUBLIC_ORIGIN:?HTTPS origin}
+      APP_PASSWORD_FILE: /run/cg/database
+      TLS_CERT_FILE: /run/cg/chain.pem
+      TLS_KEY_FILE: /run/cg/key.pem
+      CG_OIDC_ISSUER: ${OIDC_ISSUER:?Issuer}
+      CG_OIDC_CLIENT: ${OIDC_CLIENT:?Client}
+      CG_OIDC_SECRET_FILE: /run/cg/oidc
+      CG_METRICS_FILE: /run/cg/metrics
+      CG_MODEL_NAME: ${MODEL_NAME:?Approved model ID}
+      CG_MODEL_URL: ${MODEL_BASE:?OpenAI-compatible HTTPS base}
+      CG_MODEL_TOKEN_FILE: /run/cg/model
+      CG_PACS_URL: ${ORTHANC_BASE:?Orthanc HTTPS base}
+      CG_PACS_BASIC_FILE: /run/cg/pacs
+      CG_SMART_ISSUER: ${SMART_BASE:-}
+      CG_SMART_CLIENT: ${SMART_CLIENT:-}
+      CG_SMART_AUTH_ORIGIN: ${SMART_AUTH_ORIGIN:-}
+      CG_SMART_MRN_SYSTEM: ${SMART_MRN_SYSTEM:-}
+  worker:
+    <<: *runtime
+    volumes: ["${WORKER_SECRETS:?Worker-only secret directory}:/run/cg:ro"]
+    command: ["node","apps/worker/main.ts"]
+    environment:
+      <<: *common
+      SITES: ${AUTHORIZED_SITES:?Comma-separated hospital identifiers}
+      WORKER_PASSWORD_FILE: /run/cg/database
+      CG_FHIR_URL: ${FHIR_BASE:?External publication endpoint}
+      CG_FHIR_TOKEN_FILE: /run/cg/fhir
+      CG_RECIPIENTS_FILE: /run/cg/recipients.json
+      CG_SMTP_HOST: ${SMTP_HOST:-}
+      CG_SMTP_USER: ${SMTP_USER:-}
+      CG_SMTP_PORT: ${SMTP_PORT:-587}
+      CG_SMTP_PASSWORD_FILE: /run/cg/smtp
+      CG_FROM: ${SMTP_FROM:-}
+      CG_SMS_URL: ${SMS_BASE:-}
+      CG_SMS_TOKEN_FILE: /run/cg/sms

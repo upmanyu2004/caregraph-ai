@@ -1,0 +1,44 @@
+.journey {
+  border-top: 1px solid var(--line);
+  padding: 18px 21px;
+}
+.flowgraph,
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 17px 0;
+}
+.flowgraph div,
+.steps span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.flowgraph {
+  background: radial-gradient(#c8dbe5 1px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 26px 15px;
+  margin: 16px 0;
+  background-color: #f6fafc;
+  border-radius: 10px;
+}
+.flowgraph button {
+  border-bottom-width: 3px;
+}
+.flowgraph .active {
+  border-bottom-color: var(--teal);
+}
+.steps span:first-child,
+.steps span:last-child {
+  color: var(--teal);
+  font-weight: 650;
+}
+.steps svg,
+.flowgraph svg {
+  color: #708394;
+  width: 15px;
+}

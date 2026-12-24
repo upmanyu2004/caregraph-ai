@@ -1,0 +1,28 @@
+groups:
+  - name: private-services
+    interval: 15s
+    rules:
+      - alert: CareGraphApiUnavailable
+        expr: up{job="caregraph"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: Private API scrape has been unavailable for a minute
+      - alert: CareGraphDependencyUnavailable
+        expr: caregraph_service_ready == 0
+        for: 3m
+        labels: {severity: warning}
+        annotations:
+          summary: A private dependency is still unavailable after three minutes
+      - alert: CareGraphPoolWait
+        expr: caregraph_db_waiters > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: API requests have been waiting for database connections for two minutes
+      - alert: CareGraphRequestFailures
+        expr: increase(caregraph_http_errors_total[5m]) >= 5
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: Several authenticated requests failed in the last five minutes

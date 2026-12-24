@@ -1,0 +1,36 @@
+services:
+  init:
+    image: caregraph-local:0.10.0
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      WORKER_PASSWORD: ${WORKER_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+    command: ["sh","-c","node infrastructure/migrate.ts && node infrastructure/seed.ts"]
+  api:
+    image: caregraph-local:0.10.0
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:4430:4430"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      APP_PASSWORD: ${APP_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      DEMO_ACCESS: ${DEMO_ACCESS}
+      BIND_ADDRESS: 0.0.0.0
+      PORT: 4430
+      APP_ORIGIN: http://127.0.0.1:4430
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4430/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

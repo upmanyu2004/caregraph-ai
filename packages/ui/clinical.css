@@ -1,0 +1,88 @@
+.clinicalgrid,
+.twocol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+  gap: 18px;
+}
+.twocol {
+  grid-template-columns: 1fr 1fr;
+}
+.stack,
+.editor,
+.editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+.editor label {
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.editor p {
+  margin: 0;
+}
+.charthead,
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  flex-wrap: wrap;
+}
+.charthead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-left: 4px solid #0bafa5;
+}
+.charthead h2 {
+  font-size: 19px;
+}
+.entry {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  padding: 14px 20px;
+  border-radius: 0;
+  font-size: 13px;
+}
+.entry > svg {
+  color: var(--teal);
+}
+.entry > svg:last-child {
+  margin-left: auto;
+}
+.current {
+  font-size: 23px;
+  font-weight: 640;
+  padding: 0 20px 12px;
+}
+pre {
+  font-size: 12px;
+  background: var(--paper);
+  padding: 15px;
+  overflow: auto;
+}
+dialog p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .clinicalgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clinicalgrid > .stack:last-child {
+    grid-row: 1;
+  }
+  .charthead {
+    position: static;
+  }
+  .twocol {
+    grid-template-columns: 1fr;
+  }
+}

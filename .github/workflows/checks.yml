@@ -1,0 +1,35 @@
+name: CareGraph checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run setup && npm run db
+      - run: npm run migrate && npm run migrate && npm run seed
+      - run: npm run build
+      - run: npm run spec && git diff --exit-code docs/openapi.json
+      - run: npx playwright install --with-deps chromium
+      - run: SCREENS=true npm test
+      - run: node --test tests/smart-service.mjs tests/managed-http.mjs tests/archive-schedule.mjs tests/archive-stream.mjs
+      - run: npm run recovery
+      - name: Browser checks
+        run: |
+          npm start &
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:4430/api/health; then break; fi
+            sleep 1
+          done
+          npm run e2e
+          npx tsx tests/roles.ts
+      - name: Stop test database
+        if: always()
+        run: docker compose down

@@ -1,0 +1,13 @@
+{
+  "organization": "teaching",
+  "newOrganization": "Teaching Network",
+  "site": "learning",
+  "hospital": "Learning Hospital",
+  "city": "Training",
+  "specialty": "General",
+  "tariffPaise": 15000,
+  "departments": [
+    "Administration",
+    "General medicine"
+  ]
+}
