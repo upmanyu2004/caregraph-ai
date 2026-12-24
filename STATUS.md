@@ -1,8 +1,12 @@
 # CareGraph AI · 0.10.0
 
-[Open the installed app](http://127.0.0.1:4430) · [Private services](docs/private-services.md) · [External connections](docs/external.md) · [Walkthrough](docs/walkthrough.md) · [New workflows](docs/local-workflows.md)
+[Public demo](https://upmanyu2004.github.io/caregraph-ai/) · [Source code](https://github.com/upmanyu2004/caregraph-ai) · [Open the installed app](http://127.0.0.1:4430) · [Private services](docs/private-services.md) · [External connections](docs/external.md) · [Walkthrough](docs/walkthrough.md) · [New workflows](docs/local-workflows.md)
 
 **Ready for private evaluation with fictional data. Clinical production release is blocked.** The current deployment uses PostgreSQL and local services for identity, inference, R4 exchange, imaging, notification delivery, monitoring and encrypted database snapshots. The user selected private services and preparation for external providers. No information was sent to a hospital, insurer, external model, messaging provider or bank.
+
+## Public demonstration
+
+The [interactive tour](docs/public-tour.md) covers a seven-step visit across five teams, a three-hospital dashboard and a copilot review with three sample sources. The GitHub Pages site contains only static files. The clinical application, identity service, model and records remain local. Browser checks passed on the local build and the [deployed site](https://github.com/upmanyu2004/caregraph-ai/actions/runs/51642208575) at 1440, 390 and 320 pixels wide, including resetting the visit, switching hospitals, copying a link and inspecting screenshots.
 
 ## Phase register
 
@@ -65,6 +69,6 @@ A [one-minute test](docs/writes.md) used four read sessions and a clinician ente
 
 ## Release decision
 
-The installed profile is suitable for local evaluation with fictional data. The rehearsal uses a single workstation. The local recovery set and its key remain on that host. Independent off-site retention, separate key custody, high availability, a second-site failover test, issuer MFA, protected transport on the hosting network, security testing, clinical review and operational sign-off are outstanding. No site or patient data was connected. The real provider environment and hosted CI have not been validated. A clinical release would require [provider acceptance](docs/external.md), support commitments, health data governance and the clinical controls described in the phase register.
+The installed profile is suitable for local evaluation with fictional data. The rehearsal uses a single workstation. The local recovery set and its key remain on that host. Independent off-site retention, separate key custody, high availability, a second-site failover test, issuer MFA, protected transport on the hosting network, security testing, clinical review and operational sign-off are outstanding. No site or patient data was connected. [GitHub Actions](https://github.com/upmanyu2004/caregraph-ai/actions/runs/51641071764) passed for the published 0.10.0 source. A real provider deployment remains unverified. A clinical release would require [provider acceptance](docs/external.md), support commitments, health data governance and the clinical controls described in the phase register.
 
 See [security](docs/security.md), [operations](docs/operations.md), [design](docs/01-design.md), [diagrams](docs/diagrams.md) and [delivery portfolio](docs/delivery.md).

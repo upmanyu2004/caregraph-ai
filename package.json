@@ -11,6 +11,9 @@
     "node": ">=22.14"
   },
   "scripts": {
+    "showcase": "vite showcase --host 127.0.0.1",
+    "showcase:build": "vite build showcase --base=./",
+    "showcase:test": "node tests/showcase.mjs",
     "setup": "node infrastructure/setup.mjs",
     "db": "docker compose up -d --wait db",
     "migrate": "tsx infrastructure/migrate.ts",

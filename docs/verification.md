@@ -70,4 +70,4 @@ Before the startup changes, a first model request after the broader regression s
 
 The [restart rehearsal](cold-start.md) checks a stopped deployment, readiness, rejection of direct login and first use of the live model. The [private operations guide](resilience.md) covers the independent volume restore and how to repeat it locally.
 
-The hosted CI definition includes the isolated regression, scheduler, archive stream, managed HTTPS and SMART HTTPS checks. The provider suite and sign-in test need the private deployment. The hosted workflow has not been executed for this release.
+The hosted CI definition includes the isolated regression, scheduler, archive stream, managed HTTPS and SMART HTTPS checks. The provider suite and sign-in test need the private deployment. The [hosted checks for the published 0.10.0 source](https://github.com/upmanyu2004/caregraph-ai/actions/runs/51641071764) passed. The [tour checks](public-tour.md) exercise a separate browser-only build.

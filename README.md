@@ -1,7 +1,23 @@
 # CareGraph AI
 **Connected Hospitals. Intelligent Healthcare.**
 
-A runnable synthetic hospital network covering registration, consultations, admissions, wards, labs, pharmacy, claims, procurement, staffing, theatres, imaging and emergency workflows. It includes an audited referral exchange, integration testing, deterministic reviewer workflows and a clinician-reviewed copilot backed by a private Qwen model. The local application runs on [127.0.0.1:4430](http://127.0.0.1:4430). Open [STATUS](STATUS.md) for the exact boundary of this delivery.
+**[Try the interactive demo](https://upmanyu2004.github.io/caregraph-ai/)** · [View the walkthrough](docs/walkthrough.md) · [Check release status](STATUS.md) · [See test runs](https://github.com/upmanyu2004/caregraph-ai/actions/workflows/checks.yml)
+
+CareGraph AI brings patient care and hospital operations together across three fictional hospitals. Try the public tour on your phone or computer. No account, download or setup is required.
+
+[![CareGraph AI interactive demo with illustrations of the three hospitals](showcase/public/preview.png)](https://upmanyu2004.github.io/caregraph-ai/)
+
+| Try a workflow | What you can do |
+| --- | --- |
+| [Patient visit](https://upmanyu2004.github.io/caregraph-ai/#visit) | Check in a patient, follow a lab order, dispense a training pack, sign the visit and settle the invoice. |
+| [Hospital network](https://upmanyu2004.github.io/caregraph-ai/#network) | Switch hospitals and compare patient activity, bed availability and revenue. |
+| [Copilot review](https://upmanyu2004.github.io/caregraph-ai/#copilot) | Trace each sentence to a sample chart entry before adding the summary to a draft. |
+
+The [public tour](docs/public-tour.md) runs in the browser with fictional records and a prepared copilot example. Reloading resets the visit. It has no connection to the private deployment.
+
+## Full application
+
+The full application adds admissions, wards, claims, procurement, staffing, theatres, imaging, emergency care and audited referrals. It uses React, TypeScript, Fastify and PostgreSQL. The private profile includes local Qwen inference, Dex sign-in, HAPI FHIR, Orthanc, Mailpit and Prometheus. After installation, open [the local application](http://127.0.0.1:4430).
 
 **Keep this environment on a trusted local machine.** The installed private profile requires Dex sign-in. The separate developer profile offers passwordless synthetic accounts when DEMO_ACCESS is true. Only enter fictional data. The private profile connects to local services only. Keep clinical data, actual payments and external recipients out of this installation.
 
@@ -13,7 +29,7 @@ See the [mobile view](docs/mobile.png) and [consultation screen](docs/consultati
 
 The [0.10.0 workflow guide](docs/local-workflows.md) covers hospital provisioning, image and measurement files, lab device exports, wristband and pack labels, Orthanc previews, the training payer, reconciliation and payroll approvals. It includes repeatable checks for all 32 accounts and a separate PostgreSQL [standby drill](docs/failover.md).
 
-## Resume this installation
+## Resume an existing private installation
 
 With Docker Desktop running, use `npm run private:start` from the original CareGraph directory. The command checks the project and version, starts stopped services and waits for real dependency checks. It skips package installation, builds, downloads, data seeding and schema changes. Run `npm run private:ready` to check an active installation. Use `npm run private:verify` for sign-in and live provider checks or `npm run private:verify -- --all` for the full [local workflow suite](docs/private-services.md#verification). Both commands generate synthetic test artifacts.
 

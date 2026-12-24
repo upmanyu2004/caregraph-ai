@@ -11,5 +11,6 @@ node_modules
 *.dump
 artifacts
 docs
+showcase
 .github
 *.md
